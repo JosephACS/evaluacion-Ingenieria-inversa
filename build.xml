@@ -19,4 +19,15 @@
     <target name="run" depends="jar">
         <java jar="${dist.jar}" fork="true" failonerror="true"/>
     </target>
+    <target name="test" depends="jar">
+        <mkdir dir="${build.test.classes.dir}"/>
+        <javac srcdir="${test.src.dir}" destdir="${build.test.classes.dir}"
+               classpath="${dist.jar}" release="8" includeantruntime="false" encoding="UTF-8"/>
+        <java classname="PruebaFactura" fork="true" failonerror="true">
+            <classpath>
+                <pathelement location="${dist.jar}"/>
+                <pathelement location="${build.test.classes.dir}"/>
+            </classpath>
+        </java>
+    </target>
 </project>
