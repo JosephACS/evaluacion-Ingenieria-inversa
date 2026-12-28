@@ -19,7 +19,7 @@ public class Calculadora {
 
         BigDecimal descuento = subtotal.multiply(tasaDescuento).setScale(2, RoundingMode.HALF_UP);
         BigDecimal baseImponible = subtotal.subtract(descuento);
-        BigDecimal iva = subtotal.multiply(new BigDecimal("0.15")).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal iva = baseImponible.multiply(new BigDecimal("0.15")).setScale(2, RoundingMode.HALF_UP);
         return new Factura(subtotal, descuento, baseImponible, iva);
     }
 }
